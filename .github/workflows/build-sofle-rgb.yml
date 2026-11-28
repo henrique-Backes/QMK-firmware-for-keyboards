@@ -14,15 +14,17 @@ jobs:
   build:
     name: Firmware Vial
     runs-on: ubuntu-latest
-    # Mesma imagem usada pelo CI do vial-qmk
-    container: ghcr.io/qmk/qmk_cli@sha256:2dc05fc9f32efebd6b05c2b8676ee548358bc7e151e9dbf4dac6b6eed4513b07
+    # Imagem usada pelo CI do vial-qmk no commit fixado abaixo
+    container: ghcr.io/qmk/qmk_cli@sha256:16c4916e95b99bf88d27b15aec8db409ee17265d1710287fde248c6666508966
 
     steps:
       - name: Baixar o vial-qmk
         uses: actions/checkout@v4
         with:
           repository: vial-kb/vial-qmk
-          ref: vial
+          # Versao de fev/2025, mesma epoca do codigo da PandaKB. O vial-qmk
+          # atual nao compila este teclado (opcoes e formatos antigos).
+          ref: 760225f515adac357719f81b7672582df57866a0
           path: vial-qmk
           submodules: recursive
           persist-credentials: false
