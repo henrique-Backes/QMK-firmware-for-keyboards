@@ -52,3 +52,44 @@ jobs:
           name: sofle-rgb-vial-pc-stats
           path: vial-qmk/*.uf2
           if-no-files-found: error
+
+  release:
+    name: Publicar no Releases
+    needs: build
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/feat/oled-pc-stats'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # so este job pode criar releases
+
+    steps:
+      - name: Pegar o .uf2 compilado
+        uses: actions/download-artifact@v4
+        with:
+          name: sofle-rgb-vial-pc-stats
+          path: dist
+
+      - name: Criar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: sofle-rgb-pc-stats-${{ github.run_number }}
+        run: |
+          cd dist
+          sha256sum *.uf2 > SHA256SUMS.txt
+          {
+            echo "Firmware Vial do Sofle RGB (PandaKB, RP2040) com CPU e GPU na tela do lado sem USB."
+            echo
+            echo "**Ainda sem teste confirmado no teclado.** Salve seu layout no Vial antes de gravar."
+            echo
+            echo "1. Baixe o arquivo .uf2 abaixo."
+            echo "2. Grave nos dois lados (modo boot, copiar para o drive RPI-RP2)."
+            echo "3. No PC, siga sofle/pc-stats/LEIA-ME.md."
+            echo
+            echo "Codigo-fonte: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/tree/${GITHUB_SHA}/sofle"
+            echo "vial-qmk: 760225f515adac357719f81b7672582df57866a0"
+          } > ../notas.md
+          gh release create "$TAG" *.uf2 SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Sofle RGB com CPU/GPU na tela (build ${GITHUB_RUN_NUMBER})" \
+            --notes-file ../notas.md \
+            --prerelease

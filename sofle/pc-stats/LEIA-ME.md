@@ -21,11 +21,12 @@ Em `sofle/sofle/config.h`, os pinos dos encoders passaram a usar os nomes
 
 ## 1. Obter o firmware
 
-### Pelo GitHub Actions
+### Pelo Releases (mais fácil)
 
-A cada envio que altera `sofle/sofle/`, o fluxo **Compilar Sofle RGB** gera o
-firmware. Na aba **Actions** do repositório, abra a execução mais recente e baixe
-o artefato `sofle-rgb-vial-pc-stats`, um `.zip` com o `.uf2`.
+Na página **Releases** do repositório, baixe o `.uf2` da versão mais recente.
+
+A cada envio que altera `sofle/sofle/` ou o próprio fluxo, **Compilar Sofle
+RGB** gera o firmware e publica uma nova versão (marcada como *pre-release*).
 
 ### No seu computador
 
