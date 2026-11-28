@@ -16,17 +16,38 @@ Alterações no firmware, em `sofle/sofle/keymaps/vial/`:
 | `keymap.c` | inclui `pc_stats.c` |
 | `oled.c` | mostra os valores no lugar do logo |
 
-## 1. Compilar o firmware
+Em `sofle/sofle/config.h`, os pinos dos encoders passaram a usar os nomes
+`ENCODER_A_PINS` / `ENCODER_B_PINS` (os pinos são os mesmos).
 
-Copie `sofle/sofle` para `vial-qmk/keyboards/pandakb/sofle` e, no QMK MSYS:
+## 1. Obter o firmware
+
+### Pelo GitHub Actions
+
+A cada envio que altera `sofle/sofle/`, o fluxo **Compilar Sofle RGB** gera o
+firmware. Na aba **Actions** do repositório, abra a execução mais recente e baixe
+o artefato `sofle-rgb-vial-pc-stats`, um `.zip` com o `.uf2`.
+
+### No seu computador
+
+Use o vial-qmk no commit `760225f515adac357719f81b7672582df57866a0`
+(fevereiro de 2025). A versão atual não compila este código. Copie
+`sofle/sofle` para `vial-qmk/keyboards/pandakb/sofle` e, no QMK MSYS, dentro da
+pasta `vial-qmk`:
 
 ```bash
+git checkout 760225f515adac357719f81b7672582df57866a0
+make git-submodule
 make pandakb/sofle:vial
 ```
 
-Grave o `.uf2` gerado **nos dois lados** (dois toques no reset e copie para o
-drive `RPI-RP2`). O arquivo `sofle/pandakb_sofle_RGB_vial.uf2` deste
-repositório é o original e **não** inclui esta função.
+### Gravar
+
+Antes, salve seu layout no Vial (**File > Save current layout**): um firmware
+novo pode voltar as teclas ao padrão.
+
+Grave o `.uf2` **nos dois lados** (dois toques no reset e copie para o drive
+`RPI-RP2`). O arquivo `sofle/pandakb_sofle_RGB_vial.uf2` deste repositório é o
+original, **não** inclui esta função e serve para voltar atrás.
 
 ## 2. Preparar o PC
 
