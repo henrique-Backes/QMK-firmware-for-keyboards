@@ -1,0 +1,2 @@
+# Permite ao usuario logado abrir o Sofle RGB (PandaKB) sem root.
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="fc32", ATTRS{idProduct}=="0287", TAG+="uaccess"
