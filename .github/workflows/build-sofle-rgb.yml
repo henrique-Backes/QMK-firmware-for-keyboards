@@ -1,0 +1,52 @@
+name: Compilar Sofle RGB
+
+on:
+  push:
+    paths:
+      - "sofle/sofle/**"
+      - ".github/workflows/build-sofle-rgb.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Firmware Vial
+    runs-on: ubuntu-latest
+    # Mesma imagem usada pelo CI do vial-qmk
+    container: ghcr.io/qmk/qmk_cli@sha256:2dc05fc9f32efebd6b05c2b8676ee548358bc7e151e9dbf4dac6b6eed4513b07
+
+    steps:
+      - name: Baixar o vial-qmk
+        uses: actions/checkout@v4
+        with:
+          repository: vial-kb/vial-qmk
+          ref: vial
+          path: vial-qmk
+          submodules: recursive
+          persist-credentials: false
+
+      - name: Baixar este repositorio
+        uses: actions/checkout@v4
+        with:
+          path: panda
+          persist-credentials: false
+
+      - name: Copiar o teclado
+        run: |
+          mkdir -p vial-qmk/keyboards/pandakb
+          cp -r panda/sofle/sofle vial-qmk/keyboards/pandakb/sofle
+
+      - name: Compilar
+        working-directory: vial-qmk
+        run: |
+          git config --global --add safe.directory "$(pwd)"
+          make pandakb/sofle:vial
+
+      - name: Publicar o .uf2
+        uses: actions/upload-artifact@v4
+        with:
+          name: sofle-rgb-vial-pc-stats
+          path: vial-qmk/*.uf2
+          if-no-files-found: error
