@@ -19,6 +19,7 @@
 // clang-format off
 
 #include QMK_KEYBOARD_H
+#include "pc_stats.c"  // precisa vir antes do oled.c
 #include "oled.c"
 
 // Default keymap. This can be changed in Vial. Use oled.c to change beavior that Vial cannot change.

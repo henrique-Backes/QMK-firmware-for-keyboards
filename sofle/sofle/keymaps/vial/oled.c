@@ -326,7 +326,9 @@ bool oled_task_user(void) {
         render_mod_status_gui_alt(get_mods()|get_oneshot_mods());
         render_mod_status_ctrl_shift(get_mods()|get_oneshot_mods());
     } else {
-        render_logo();  // Renders a static logo
+        if (!render_pc_stats()) {
+            render_logo();  // Sem dados do PC: logo estatico
+        }
     }
     return false;
 }

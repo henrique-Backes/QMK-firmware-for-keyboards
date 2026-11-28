@@ -28,6 +28,9 @@
 #define VIAL_TAP_DANCE_ENTRIES 64
 #define DYNAMIC_KEYMAP_MACRO_COUNT 32
 
+// Envia CPU/GPU da metade no USB para a outra (pc_stats.c)
+#define SPLIT_TRANSACTION_IDS_USER USER_SYNC_PC_STATS
+
 // #define VIALRGB_NO_DIRECT
 
 // The four corners
