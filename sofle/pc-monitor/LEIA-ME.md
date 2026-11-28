@@ -91,17 +91,29 @@ LibreHardwareMonitor.
 | GPU AMD | `/sys/class/drm` (`amdgpu`) | |
 | GPU Intel | `/sys/class/drm` | uso indisponível; temperatura só em alguns modelos |
 
-### Compilar e conferir
+### Baixar e compilar
 
-Com o [Rust](https://rustup.rs) e um compilador C (pacote `build-essential`,
-`base-devel` ou equivalente) instalados, nesta pasta:
+Com o Git, o [Rust](https://rustup.rs) e um compilador C (pacote
+`build-essential`, `base-devel` ou equivalente) instalados:
+
+```bash
+git clone -b feat/oled-pc-stats https://github.com/henrique-Backes/QMK-firmware-for-keyboards.git
+cd QMK-firmware-for-keyboards/sofle/pc-monitor
+cargo build --release
+```
+
+Os comandos seguintes são executados nessa pasta (`sofle/pc-monitor`). Se a
+compilação falhar, guarde a mensagem de erro completa.
+
+### Conferir as leituras
 
 ```bash
 cargo test
-cargo build --release
 ./target/release/sofle-monitor --listar
 ./target/release/sofle-monitor --mostrar
 ```
+
+`--mostrar` não usa o teclado; encerre com `Ctrl+C`.
 
 ### Permitir o acesso ao teclado
 
@@ -129,7 +141,32 @@ journalctl --user -u sofle-monitor -f
 ```
 
 O programa é copiado para `~/.local/bin` e roda como serviço de usuário do
-systemd. Para remover: `~/.local/bin/sofle-monitor desinstalar`.
+systemd (necessário para o `instalar`). Para ver o estado ou reiniciar:
+
+```bash
+systemctl --user status sofle-monitor
+systemctl --user restart sofle-monitor
+```
+
+### Atualizar
+
+Na pasta `sofle/pc-monitor`:
+
+```bash
+git pull
+cargo build --release
+./target/release/sofle-monitor instalar
+```
+
+### Remover
+
+```bash
+~/.local/bin/sofle-monitor desinstalar
+sudo rm /etc/udev/rules.d/60-sofle-monitor.rules
+```
+
+O segundo comando retira a permissão do teclado; mantenha a regra se usar o
+Vial.
 
 ### Pausa do Vial
 
