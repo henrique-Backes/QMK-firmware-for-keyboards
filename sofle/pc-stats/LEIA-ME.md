@@ -71,13 +71,17 @@ python sofle\pc-stats\pc_stats.py
 `--mostrar` só exibe as leituras, sem usar o teclado. `--simular` envia valores
 fixos, sem precisar do LibreHardwareMonitor.
 
-Feche o Vial enquanto o script estiver rodando.
+O envio pausa sozinho enquanto o Vial estiver aberto (a tela volta ao logo) e
+retorna quando ele é fechado. O programa do Vial é detectado mesmo minimizado.
+Já o [vial.rocks](https://vial.rocks) só é detectado quando é a aba ativa do
+navegador: mantenha a aba na frente enquanto edita e feche-a ao terminar.
 
 ## 3. Se algo falhar
 
 | Sintoma | O que fazer |
 |---|---|
-| `Erro: <urlopen error ...>` | ative o servidor web do LibreHardwareMonitor |
+| `servidor web ... nao respondeu` | marque **Options > Remote Web Server > Run** e deixe o monitor aberto |
+| A tela mostra só o logo | o `pc_stats.py` precisa estar rodando, além do monitor, e o Vial fechado |
 | Temperatura da CPU `--` | rode o monitor como administrador |
 | `teclado nao encontrado` | confira o cabo USB |
 | `firmware nao reconheceu o comando` | grave o firmware novo no lado do USB |
